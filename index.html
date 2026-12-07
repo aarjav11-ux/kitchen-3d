@@ -48,12 +48,12 @@ const cache={};const M=c=>cache[c]||(cache[c]=new THREE.MeshStandardMaterial({co
 const MS=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.3,metalness:0.65});
 const TR=(c,o)=>new THREE.MeshStandardMaterial({color:c,transparent:true,opacity:o,depthWrite:false,roughness:0.1});
 function wpCanvas(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#e7e9d3';g.fillRect(0,0,128,128);const m=(x,y)=>{g.strokeStyle='#a7b36f';g.lineWidth=3;g.beginPath();g.arc(x,y,17,0,7);g.stroke();g.strokeStyle='#7f95b8';g.lineWidth=2;g.beginPath();g.arc(x,y,10,0,7);g.stroke();g.fillStyle='#8d9d58';g.beginPath();g.arc(x,y,4,0,7);g.fill();};m(32,32);m(96,96);return c;}
-function oakCanvas(){const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');g.fillStyle='#c79f72';g.fillRect(0,0,256,256);for(let i=0;i<70;i++){const x=Math.random()*256,a=0.05+Math.random()*0.12;g.strokeStyle=`rgba(${120+Math.random()*30|0},${80+Math.random()*20|0},${45},${a})`;g.lineWidth=0.6+Math.random()*1.6;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+Math.random()*10-5,85,x+Math.random()*10-5,170,x+Math.random()*8-4,256);g.stroke();}return c;}
+function oakCanvas(){const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');g.fillStyle='#dcc19c';g.fillRect(0,0,256,256);for(let i=0;i<70;i++){const x=Math.random()*256,a=0.05+Math.random()*0.12;g.strokeStyle=`rgba(${120+Math.random()*30|0},${80+Math.random()*20|0},${45},${a})`;g.lineWidth=0.6+Math.random()*1.6;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+Math.random()*10-5,85,x+Math.random()*10-5,170,x+Math.random()*8-4,256);g.stroke();}return c;}
 const OAKC=oakCanvas();function oakMat(){const tx=new THREE.CanvasTexture(OAKC);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2,1);return new THREE.MeshStandardMaterial({map:tx,roughness:0.65});}
 const WPC=wpCanvas();
 function wall(w,h){return M(0xf3efe7);}
 function floorMat(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const cols=['#8a5a35','#94623b','#7f5230','#9a683f'];for(let i=0;i<4;i++){g.fillStyle=cols[i];g.fillRect(0,i*64,256,64);g.fillStyle='#5e3b20';g.fillRect(0,i*64,256,2);g.fillRect((i*97)%256,i*64,2,64);}const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2.6/0.7,1.8/0.7);return new THREE.MeshStandardMaterial({map:tx,roughness:0.8});}
-const mat={carc:oakMat(),inner:M(0xf1ece2),shut:oakMat(),top:new THREE.MeshStandardMaterial({color:0xc4a786,roughness:0.85}),steel:MS(0xc4c7ca),brass:MS(0xc29a52),glass:M(0x161616),burner:M(0x555555),wood:M(0xa47c55),dark:M(0x232323),knob:new THREE.MeshStandardMaterial({color:0x1d1d1d,roughness:0.4,metalness:0.4}),blind:M(0x9ea347),ceramic:M(0xf4f2ec),black:M(0x2a2a2a),lpg:M(0xc0392b),wm:M(0xe9eaec),wmg:M(0x8e9399),ghost:TR(0xf6f2ea,0.14),pane:TR(0xcfe4f2,0.3)};
+const mat={carc:oakMat(),inner:M(0xf1ece2),shut:oakMat(),top:new THREE.MeshStandardMaterial({color:0xbca58c,roughness:0.9}),frame:M(0xf8f6f0),steel:MS(0xc4c7ca),brass:MS(0xc29a52),glass:M(0x161616),burner:M(0x555555),wood:M(0xa47c55),dark:M(0x232323),knob:new THREE.MeshStandardMaterial({color:0x1d1d1d,roughness:0.4,metalness:0.4}),blind:M(0x9ea347),ceramic:M(0xf4f2ec),black:M(0x2a2a2a),lpg:M(0xc0392b),wm:M(0xe9eaec),wmg:M(0x8e9399),ghost:TR(0xf6f2ea,0.14),pane:TR(0xcfe4f2,0.3)};
 const OX=-1.2825,ZO=1.774,t=0.018;
 function box(x0,x1,y0,y1,z0,z1,m){const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set(OX+(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);scene.add(b);return b;}
 function cyl(r1,r2,h,x,y,z,m,ax){const c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),m);c.position.set(OX+x,y,z);if(ax==='x')c.rotation.z=Math.PI/2;if(ax==='z')c.rotation.x=Math.PI/2;scene.add(c);return c;}
@@ -76,10 +76,10 @@ box(WX0,WX1,0,wy0,0,ZO,wall(ZO,wy0));box(WX0,WX1,wy1,2.62,0,ZO,wall(ZO,0.52));
 box(WX0,WX1,wy0,wy1,0,wz0,wall(wz0,1.05));box(WX0,WX1,wy0,wy1,wz1,ZO,wall(0.27,1.05));
 box(WX0+0.005,WX1-0.005,wy0,wy1,wz0,wz1,mat.pane);
 const fx0=WX0-0.03,fx1=WX0;
-box(fx0,fx1,wy1-0.05,wy1,wz0-0.04,wz1+0.04,mat.shut);box(fx0-0.1,fx1,wy0-0.03,wy0+0.01,wz0-0.06,wz1+0.06,mat.shut);
-box(fx0,fx1,wy0,wy1,wz0-0.04,wz0+0.02,mat.shut);box(fx0,fx1,wy0,wy1,wz1-0.02,wz1+0.04,mat.shut);
-[1.0,1.25].forEach(z=>box(fx0+0.01,fx1,wy0,wy1,z-0.01,z+0.01,mat.shut));
-[[1.3,0.01],[1.575,0.02],[1.85,0.01]].forEach(([y,h])=>box(fx0+0.01,fx1,y-h,y+h,wz0,wz1,mat.shut));
+box(fx0,fx1,wy1-0.05,wy1,wz0-0.04,wz1+0.04,mat.frame);box(fx0-0.1,fx1,wy0-0.03,wy0+0.01,wz0-0.06,wz1+0.06,mat.frame);
+box(fx0,fx1,wy0,wy1,wz0-0.04,wz0+0.02,mat.frame);box(fx0,fx1,wy0,wy1,wz1-0.02,wz1+0.04,mat.frame);
+[1.0,1.25].forEach(z=>box(fx0+0.01,fx1,wy0,wy1,z-0.01,z+0.01,mat.frame));
+[[1.3,0.01],[1.575,0.02],[1.85,0.01]].forEach(([y,h])=>box(fx0+0.01,fx1,y-h,y+h,wz0,wz1,mat.frame));
 box(WX0-0.09,WX0-0.035,1.86,2.14,wz0-0.03,wz1+0.03,mat.blind);
 box(0.02,0.78,0,2.1,ZO-0.06,ZO-0.025,mat.wood);
 function cab(x0,x1,y0,y1,d,rows,opp){const za=opp?ZO-d:0,zb=opp?ZO:d;box(x0,x0+t,y0,y1,za,zb,mat.carc);box(x1-t,x1,y0,y1,za,zb,mat.carc);box(x0,x1,y0,y0+t,za,zb,mat.carc);box(x0,x1,y1-t,y1,za,zb,mat.carc);if(opp)box(x0+t,x1-t,y0,y1,ZO-0.01,ZO,mat.inner);else box(x0+t,x1-t,y0,y1,0,0.01,mat.inner);const h=(y1-y0)/rows;for(let i=1;i<rows;i++)box(x0+t,x1-t,y0+h*i-t/2,y0+h*i+t/2,za+0.01,zb-0.01,mat.carc);}
